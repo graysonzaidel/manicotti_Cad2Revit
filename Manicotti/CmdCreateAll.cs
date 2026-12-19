@@ -448,7 +448,10 @@ namespace Manicotti
                         {
                             t_floor.Start("Generate Floor");
 
-                            Floor newFloor = doc.Create.NewFloor(footprint, floorType, currentLevel, false, XYZ.BasisZ);
+                            // Document.NewFloor was removed in Revit 2023; Floor.Create takes CurveLoops
+                            var footprintLoop = new CurveLoop();
+                            foreach (Curve crv in footprint) footprintLoop.Append(crv);
+                            Floor newFloor = Floor.Create(doc, new List<CurveLoop> { footprintLoop }, floorType.Id, currentLevel.Id);
                             newFloor.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).Set(0);
 
                             t_floor.Commit();

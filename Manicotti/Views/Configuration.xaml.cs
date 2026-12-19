@@ -20,11 +20,13 @@ namespace Manicotti.Views
         // field
         public ExternalEvent ExEvent;
         public ExtPickLayer extPickLayer;
+        private readonly UIApplication uiapp;
 
         // constructor
         public Configuration(UIApplication uiapp)
         {
             InitializeComponent();
+            this.uiapp = uiapp;
 
             extPickLayer = new ExtPickLayer(uiapp);
             ExEvent = ExternalEvent.Create(extPickLayer);
@@ -66,7 +68,8 @@ namespace Manicotti.Views
             Properties.Settings.Default.url_columnRound = thisAssemblyFolderPath + @"\M_Round Column.rfa";
             Properties.Settings.Default.url_door = thisAssemblyFolderPath + @"\M_Door-Single-Panel.rfa";
             Properties.Settings.Default.url_window = thisAssemblyFolderPath + @"\M_Window-Fixed.rfa";
-            Properties.Settings.Default.url_columnFamily = @"C:\ProgramData\Autodesk\RVT 2020\Family Templates\English\Metric Column.rft";
+            // Use the family template folder of whichever Revit version is running
+            Properties.Settings.Default.url_columnFamily = Path.Combine(uiapp.Application.FamilyTemplatePath, "Metric Column.rft");
             Properties.Settings.Default.floorHeight = 4000;
             Properties.Settings.Default.sillHeight = 1200;
             Properties.Settings.Default.wallThickness = 200;

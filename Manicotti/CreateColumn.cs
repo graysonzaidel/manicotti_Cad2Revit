@@ -120,7 +120,11 @@ namespace Manicotti
 
         public static FamilySymbol NewSpecialShapedColumnType(Application app, Document doc, CurveArray boundary)
         {
-            Document familyDoc = app.NewFamilyDocument(Properties.Settings.Default.url_columnFamily);
+            // Fall back to the running Revit version's own template when the setting is blank or stale
+            string templatePath = Properties.Settings.Default.url_columnFamily;
+            if (string.IsNullOrEmpty(templatePath) || !System.IO.File.Exists(templatePath))
+                templatePath = System.IO.Path.Combine(app.FamilyTemplatePath, "Metric Column.rft");
+            Document familyDoc = app.NewFamilyDocument(templatePath);
             using (Transaction tx_createFamily = new Transaction(familyDoc, "Create family"))
             {
                 tx_createFamily.Start();
