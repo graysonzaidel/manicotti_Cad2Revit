@@ -37,8 +37,8 @@ namespace Manicotti
                         && !Algorithm.IsIntersected(doubleLines[i], doubleLines[i + j]))
                     {
                         // Imperical Units within Revit API
-                        if (Algorithm.LineSpacing(doubleLines[i], doubleLines[i + j]) < Misc.MmToFoot(200) + bias
-                        && Algorithm.LineSpacing(doubleLines[i], doubleLines[i + j]) > Misc.MmToFoot(200) - bias
+                        if (Algorithm.LineSpacing(doubleLines[i], doubleLines[i + j]) < Misc.MmToFoot(Properties.Settings.Default.wallThickness) + bias
+                        && Algorithm.LineSpacing(doubleLines[i], doubleLines[i + j]) > Misc.MmToFoot(Properties.Settings.Default.wallThickness) - bias
                         && Algorithm.IsShadowing(doubleLines[i], doubleLines[i + j]))
                         {
                             if (Algorithm.GenerateAxis(doubleLines[i], doubleLines[i + j]) != null)
@@ -49,6 +49,14 @@ namespace Manicotti
                         }
                     }
                 }
+            }
+
+            if (axes.Count == 0)
+            {
+                if (IsSilent) { return; }
+                throw new InvalidOperationException(
+                    "No pairs of parallel wall lines about " + Properties.Settings.Default.wallThickness +
+                    " mm apart were found. Check the wall thickness in Default Settings and the scale of the CAD link.");
             }
 
             // Axis merge / 

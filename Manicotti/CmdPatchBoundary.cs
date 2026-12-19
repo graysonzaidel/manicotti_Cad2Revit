@@ -321,8 +321,8 @@ namespace Manicotti
                         if (Algorithm.IsParallel(lines[i], lines[i + j])
                             && !Algorithm.IsIntersected(lines[i], lines[i + j]))
                         {
-                            if (Algorithm.LineSpacing(lines[i], lines[i + j]) < Misc.MmToFoot(200) + bias
-                            && Algorithm.LineSpacing(lines[i], lines[i + j]) > Misc.MmToFoot(200) - bias
+                            if (Algorithm.LineSpacing(lines[i], lines[i + j]) < Misc.MmToFoot(Properties.Settings.Default.wallThickness) + bias
+                            && Algorithm.LineSpacing(lines[i], lines[i + j]) > Misc.MmToFoot(Properties.Settings.Default.wallThickness) - bias
                             && Algorithm.IsShadowing(lines[i], lines[i + j]))
                             {
                                 if (Algorithm.GenerateAxis(lines[i], lines[i + j]) != null)

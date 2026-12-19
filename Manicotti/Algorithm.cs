@@ -346,6 +346,8 @@ namespace Manicotti
         /// <returns></returns>
         public static List<Curve> MergeAxes(List<Curve> axes)
         {
+            if (axes.Count == 0) { return new List<Curve>(); }
+
             List<List<Curve>> axisGroups = new List<List<Curve>>();
             axisGroups.Add(new List<Curve>() { axes[0] });
 
